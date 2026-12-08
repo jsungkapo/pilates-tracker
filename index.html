@@ -187,6 +187,18 @@ body.hastab .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 .note2{margin-top:12px;padding:10px 12px;border-radius:12px;background:#fff7e6;color:#7a4a00;font-size:13px;line-height:1.5}
 .tog{display:flex;gap:8px;margin-top:12px}.tog button{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:var(--fg);font:600 13px var(--font);cursor:pointer}.tog button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .verdict a{color:inherit;font-weight:600}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px}.dcol{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.duo .donut{width:132px;height:132px;flex:none;max-width:100%}.duo .donut svg{width:100%;height:100%}.duo .donut b{font-size:28px;color:#15803d}.duo .donut b.tc{color:#b45309}.duo .donut span{font-size:13px;font-weight:600}
+.dcol small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.dcol small b{font-size:15px;color:var(--fg)}
+.ms{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:12.5px}.ms span{padding:6px 10px;border-radius:10px}.msd{background:#dcfce7;color:#166534}.mst{background:#fef3c7;color:#92400e}
+.secrow.lv{grid-template-columns:1fr}.secrow.lv .n{margin-bottom:2px}
+.lrow{display:grid;grid-template-columns:46px 1fr 42px;align-items:center;gap:8px;font-size:12px;color:var(--muted)}.lrow b{text-align:right;color:#15803d;font-variant-numeric:tabular-nums}.lrow b.tc{color:#b45309}
+.lrow .sb{grid-column:auto;height:9px;border-radius:6px;background:var(--chip);overflow:hidden;display:flex}.sb .tg,.bar .tg{background:#f59e0b;height:100%}.lrow .sb .g{height:100%}
+.bh{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:center;font-size:12px;margin-top:5px}.bh b{font-variant-numeric:tabular-nums;font-size:12px}.bh .bar{height:9px}
+.card.half{background:#effdf4;border-left-color:#86efac}.card.half .badge{background:#bbf7d0;color:#166534}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:40;padding:11px 18px;border-radius:14px;font:600 14px var(--font);color:#fff;background:#16a34a;box-shadow:0 6px 18px #0003;transition:opacity .25s,transform .25s;max-width:calc(100% - 32px);text-align:center}
+.toast.t{background:#d97706}.toast.show{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -198,17 +210,16 @@ body.hastab .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 <button type="submit">เริ่มใช้งาน</button></form></section>
 <section id="vhome" hidden><div class="hero"><label class="av" id="hav" for="hphoto" title="แตะเพื่อเปลี่ยนรูป"></label><input type="file" id="hphoto" accept="image/*" class="sr" aria-label="เปลี่ยนรูปโปรไฟล์"><div><h1 id="hname"></h1><p id="hstudio"></p></div><button onclick="editProfile()">แก้ไข</button></div>
 <div class="panel2"><button class="examcard" onclick="show('plan')"><span class="cd"><b id="hcd">–</b><span id="hcdl">วัน</span></span><span class="ex"><b>แผนสอบ</b><small id="hexs"></small></span><span class="go">›</span></button></div>
-<div class="panel2"><h2>ภาพรวมทั้งหมด</h2><div class="overall"><div class="donut"><svg viewBox="0 0 42 42" id="dn"></svg><div class="mid"><b id="dpc"></b><span>สอบผ่าน</span></div></div>
-<div class="stats" id="dstats"></div></div></div>
+<div class="panel2"><h2>ภาพรวมทั้งหมด</h2><div class="duo"><div class="dcol"><div class="donut"><svg viewBox="0 0 42 42" id="hdnD"></svg><div class="mid"><b id="hpcD"></b><span>ปฏิบัติ</span></div></div><small id="hctD"></small></div><div class="dcol"><div class="donut"><svg viewBox="0 0 42 42" id="hdnT"></svg><div class="mid"><b id="hpcT" class="tc"></b><span>สอน</span></div></div><small id="hctT"></small></div></div><div class="ms" id="hms"></div></div>
 <div class="panel2"><h2>Level</h2><div id="secs"></div></div>
 <div class="sharebar"><button class="pri" onclick="shareProgress()">แชร์ความคืบหน้าให้เพื่อน</button><div id="sharebox" hidden><p class="hint">ส่งลิงก์นี้ให้เพื่อน เพื่อนจะเห็นเปอร์เซ็นต์ ณ ตอนที่กดแชร์</p><textarea id="shareout" readonly rows="3"></textarea><p id="sharemsg"></p></div></div>
 <div class="walker" id="walk"></div></section>
 <section id="vshare" hidden><div class="hero"><div class="av" id="sav"></div><div><h1 id="shn"></h1><p id="shd"></p></div></div>
-<div class="panel2"><h2>ภาพรวมทั้งหมด</h2><div class="overall"><div class="donut"><svg viewBox="0 0 42 42" id="sdn"></svg><div class="mid"><b id="sdpc"></b><span>สอบผ่าน</span></div></div><div class="stats" id="sstats"></div></div></div>
+<div class="panel2"><h2>ภาพรวมทั้งหมด</h2><div class="duo"><div class="dcol"><div class="donut"><svg viewBox="0 0 42 42" id="sdnD"></svg><div class="mid"><b id="spcD"></b><span>ปฏิบัติ</span></div></div><small id="sctD"></small></div><div class="dcol"><div class="donut"><svg viewBox="0 0 42 42" id="sdnT"></svg><div class="mid"><b id="spcT" class="tc"></b><span>สอน</span></div></div><small id="sctT"></small></div></div><div class="ms" id="sms"></div></div>
 <div class="panel2"><h2>Level</h2><div id="ssecs"></div></div>
 <div class="sharebar"><button class="pri" onclick="leaveShare()">เปิดแอปของฉัน</button></div></section>
 <section id="vdet" hidden>
-<header><button class="back" onclick="show('home')">หน้าแรก</button><h1>Polestar Self-Mastery</h1><div id="sum"></div><div class="bar" id="bar"></div>
+<header><button class="back" onclick="show('home')">หน้าแรก</button><h1>Polestar Self-Mastery</h1><div id="sum"></div><div class="bh"><span>ปฏิบัติ</span><div class="bar" id="bar"></div><b id="barp"></b></div><div class="bh"><span>สอน</span><div class="bar" id="bar2"></div><b id="barp2"></b></div>
 <div class="legend"><span><i style="background:#4ade80"></i>สอบผ่าน</span><span><i style="background:#facc15"></i>กำลังฝึก</span><span><i style="background:#fff"></i>ยังไม่เริ่ม</span></div></header>
 <div class="tabs" id="tabs"></div>
 <div class="eqs" id="eqbox"></div>
@@ -282,6 +293,7 @@ body.hastab .wrap{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 <div class="acts"><button onclick="panel()">ยกเลิก</button><button id="pok">ตกลง</button></div></div></div>
 <div id="spk" class="sheetbg" hidden><div class="sheet"><h2 id="spkt">เลือกท่า</h2><div class="frow"><select id="spks" aria-label="Level"></select><input id="spkq" placeholder="ค้นหาท่าทุก Level"></div><div class="picklist" id="spkl"></div><div class="acts"><button id="spkok" onclick="spkClose()">เสร็จแล้ว</button></div></div></div>
 <div id="pview" class="pview" hidden onclick="this.hidden=true"><img id="pviewimg" alt="รูปการฝึก"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <nav class="tabbar" id="tabbar" hidden>
 <button data-t="home" onclick="show('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>หน้าแรก</button>
 <button data-t="practice" onclick="show('practice')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>ฝึกซ้อม</button>
@@ -308,7 +320,8 @@ function g(k){return st[k]||(st[k]={d:false,t:false,n:'',sk:false,pr:[]})}
 function status(s){if(s.sk)return'skip';if(s.d&&s.t)return'done';if(s.d||s.t||s.pr.length)return'prac';return'todo'}
 function pose(n){n=n.toLowerCase();for(const[p,r]of RULES){if(!r||new RegExp(r).test(n))return p}return'supine'}
 function today(){return new Date().toLocaleDateString('en-GB')}
-const LBL={done:'สอบผ่าน ✓',prac:'กำลังฝึก',todo:'ยังไม่เริ่ม',skip:'ไม่ต้องสอบ'};
+const LBL={done:'ผ่านครบ ✓',prac:'กำลังฝึก',todo:'ยังไม่เริ่ม',skip:'ไม่ต้องสอบ'};
+function cardLbl(s,st_){return st_=='prac'&&(s.d||s.t)?(s.d?'ผ่านปฏิบัติ ✓':'ผ่านสอน ✓'):LBL[st_]}
 function render(){
  tabs.innerHTML=D.map((x,i)=>`<button class="${i==cur?'on':''}" onclick="cur=${i};eqf='';render()">${x.s}</button>`).join('');
  const sec=D[cur],eqs=[...new Set(sec.items.map(i=>i[0]))];
@@ -319,8 +332,8 @@ function render(){
  sec.items.forEach((it,i)=>{const k=sec.s+'|'+(i+1),s=g(k),st_=status(s);c[st_]++;
   if(eqf&&it[0]!=eqf)return;if(q&&!it[1].toLowerCase().includes(q))return;if(fv&&fv!=st_)return;
   const last=s.pr.length?s.pr[s.pr.length-1]:'-';
-  h+=`<div class="card ${st_}"><div class="ic">${icon(k,it[1],BG[st_])}</div><div class="bd">
-  <span class="badge">${LBL[st_]}</span><div class="eq">${EQN[it[0]]||it[0]}</div><div class="t">${i+1}. ${it[1]} <span class="cnt ${s.pr.length?'':'z'}">ฝึก ${s.pr.length} ครั้ง</span></div>
+  h+=`<div class="card ${st_}${st_=='prac'&&(s.d||s.t)?' half':''}"><div class="ic">${icon(k,it[1],BG[st_])}</div><div class="bd">
+  <span class="badge">${cardLbl(s,st_)}</span><div class="eq">${EQN[it[0]]||it[0]}</div><div class="t">${i+1}. ${it[1]} <span class="cnt ${s.pr.length?'':'z'}">ฝึก ${s.pr.length} ครั้ง</span></div>
   <div class="row"><button class="chip ${s.d?'on':''}" onclick="tg('${k}','d')">${s.d?'✓':'○'} ปฏิบัติ</button>
   <button class="chip ${s.t?'on':''}" onclick="tg('${k}','t')">${s.t?'✓':'○'} สอน</button>
   <button class="chip p" onclick="pr('${k}')">💪 ฝึกวันนี้</button>
@@ -329,8 +342,9 @@ function render(){
   <textarea rows="1" placeholder="📝 โน้ต" onchange="g('${k}').n=this.value;save()">${s.n}</textarea></div></div>`});
  list.innerHTML=h||'<p class="empty">'+CORGI_FACE+'ไม่มีท่าที่ตรงเงื่อนไข</p>';
  const tot=sec.items.length-c.skip,pg=tot?c.done/tot*100:0,py=tot?c.prac/tot*100:0;
- sum.textContent=`${sec.s} · ผ่าน ${c.done} · กำลังฝึก ${c.prac} · เหลือ ${c.todo} (จาก ${tot} ท่า)`;
- bar.innerHTML=`<div class="g" style="width:${pg}%"></div><div class="y" style="width:${py}%"></div>`}
+ const nd=sec.items.filter((it,i)=>{const s=g(sec.s+'|'+(i+1));return !s.sk&&s.d}).length,nt=sec.items.filter((it,i)=>{const s=g(sec.s+'|'+(i+1));return !s.sk&&s.t}).length,pd=tot?nd/tot*100:0,pt=tot?nt/tot*100:0;
+ sum.textContent=`${sec.s} · ${tot} ท่า`;
+ bar.innerHTML=`<div class="g" style="width:${pd}%"></div>`;bar2.innerHTML=`<div class="tg" style="width:${pt}%"></div>`;barp.textContent=`${nd}/${tot}`;barp2.textContent=`${nt}/${tot}`}
 
 
 function corgi(x,y,s){return `<g transform="translate(${x} ${y}) scale(${s})">
@@ -361,16 +375,8 @@ function show(v){if(v=='home'&&!prof())v='reg';vshare.hidden=v!='share';vreg.hid
 function editProfile(){show('reg')}
 regf.onsubmit=e=>{e.preventDefault();const n=rname.value.trim();if(!n)return;st.__p={name:n,studio:rstudio.value.trim(),photo:regPhoto||''};save();show('home')}
 function renderHome(){{const P=plan(),n=daysLeft(P.dl),K=allKeys(),dd=K.filter(k=>g(k).d).length,tt=K.filter(k=>g(k).t).length,nx=nextExam();hcd.textContent=n==null?'–':Math.max(n,0);hcdl.textContent=n<0?'เลยเส้นตาย':'วันถึงเส้นตาย';hexs.textContent=`ปฏิบัติ ${dd}/${K.length} · สอน ${tt}/${K.length}`+(nx?` · สอบถัดไป ${fmtD(nx.date)} (${nx.type=='t'?'สอน':'ปฏิบัติ'})`:' · ยังไม่มีวันสอบ')}const p=prof();hname.textContent=p.name;hav.innerHTML=avatar(p.photo)+CAM;hstudio.textContent=p.studio||'Polestar Pilates · Comprehensive';
- let T={done:0,prac:0,todo:0,skip:0};
- secs.innerHTML=D.map((s,i)=>{const c=counts(s.items,s.s);for(const k in T)T[k]+=c[k];const tot=s.items.length-c.skip,pg=tot?c.done/tot*100:0,py=tot?c.prac/tot*100:0;
-  return `<button class="secrow" onclick="cur=${i};eqf='';show('det')"><span class="n">${s.s}</span><span class="pc">${Math.round(pg)}%</span>
-  <span class="sb"><span class="g" style="width:${pg}%"></span><span class="y" style="width:${py}%"></span></span>
-  <small>ผ่าน ${c.done} · กำลังฝึก ${c.prac} · เหลือ ${c.todo} จาก ${tot} ท่า</small></button>`}).join('');
- const tot=T.done+T.prac+T.todo,a=tot?T.done/tot*100:0,b=tot?T.prac/tot*100:0;dpc.textContent=Math.round(a)+'%';
- const r=15.9155;dn.innerHTML=`<circle cx="21" cy="21" r="${r}" fill="none" stroke="var(--chip)" stroke-width="6"/>
- <circle cx="21" cy="21" r="${r}" fill="none" stroke="#facc15" stroke-width="6" stroke-dasharray="${a+b} ${100-a-b}"/>
- <circle cx="21" cy="21" r="${r}" fill="none" stroke="#22c55e" stroke-width="6" stroke-dasharray="${a} ${100-a}"/>`;
- dstats.innerHTML=[['#22c55e','สอบผ่าน',T.done],['#facc15','กำลังฝึก',T.prac],['var(--chip)','ยังไม่เริ่ม',T.todo]].map(x=>`<div class="stat"><i style="background:${x[0]}"></i>${x[1]}<b>${x[2]} ท่า</b></div>`).join('')+`<div class="stat" style="color:var(--muted)">รวม<b>${tot} ท่า</b></div>`}
+
+ drawTracks(summaryData(),'h',true)}
 
 let curEx=null;
 function ex(){return plan().ex.find(e=>e.id==curEx)||null}
@@ -422,20 +428,23 @@ function pills(s){return `<span class="pills"><span class="sk2 ${s.d?'ok':'no'}"
 function b64e(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 function b64d(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return JSON.parse(decodeURIComponent(escape(atob(s))))}
 function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function summaryData(){const p=prof()||{};return {v:1,n:p.name||'',d:todayISO(),L:D.map(s=>{const c=counts(s.items,s.s);return [c.done,c.prac,s.items.length-c.skip]})}}
-function drawSummary(o,el){let T={done:0,prac:0,tot:0};
- el.secs.innerHTML=D.map((s,i)=>{const L=o.L[i]||[0,0,0],tot=L[2],pg=tot?L[0]/tot*100:0,py=tot?L[1]/tot*100:0;T.done+=L[0];T.prac+=L[1];T.tot+=tot;
-  return `<div class="secrow ro"><span class="n">${s.s}</span><span class="pc">${Math.round(pg)}%</span><span class="sb"><span class="g" style="width:${pg}%"></span><span class="y" style="width:${py}%"></span></span><small>ผ่าน ${L[0]} · กำลังฝึก ${L[1]} · เหลือ ${tot-L[0]-L[1]} จาก ${tot} ท่า</small></div>`}).join('');
- const a=T.tot?T.done/T.tot*100:0,b=T.tot?T.prac/T.tot*100:0,r=15.9155;el.pc.textContent=Math.round(a)+'%';
- el.dn.innerHTML=`<circle cx="21" cy="21" r="${r}" fill="none" stroke="var(--chip)" stroke-width="6"/><circle cx="21" cy="21" r="${r}" fill="none" stroke="#facc15" stroke-width="6" stroke-dasharray="${a+b} ${100-a-b}"/><circle cx="21" cy="21" r="${r}" fill="none" stroke="#22c55e" stroke-width="6" stroke-dasharray="${a} ${100-a}"/>`;
- el.stats.innerHTML=[['#22c55e','สอบผ่าน',T.done],['#facc15','กำลังฝึก',T.prac],['var(--chip)','ยังไม่เริ่ม',T.tot-T.done-T.prac]].map(x=>`<div class="stat"><i style="background:${x[0]}"></i>${x[1]}<b>${x[2]} ท่า</b></div>`).join('')+`<div class="stat" style="color:var(--muted)">รวม<b>${T.tot} ท่า</b></div>`}
+function summaryData(){const p=prof()||{};return {v:2,n:p.name||'',d:todayISO(),L:D.map(s=>{let d=0,t=0,n=0;s.items.forEach((it,i)=>{const x=st[s.s+'|'+(i+1)]||{};if(x.sk)return;n++;if(x.d)d++;if(x.t)t++});return [d,t,n]})}}
+function ring(el,a,col){const r=15.9155;el.innerHTML=`<circle cx="21" cy="21" r="${r}" fill="none" stroke="var(--chip)" stroke-width="5.5"/><circle cx="21" cy="21" r="${r}" fill="none" stroke="${col}" stroke-width="5.5" stroke-dasharray="${a} ${100-a}"/>`}
+function nextMs(n,tot){if(!tot)return'';const p=n/tot*100;if(p>=100)return'ครบทุกท่าแล้ว 🎉';const m=[10,25,50,75,100].find(x=>x>p);const need=Math.ceil(m/100*tot)-n;return `อีก ${need} ท่าจะถึง ${m}%`}
+function drawTracks(o,x,click){const L=(o.L||[]).map(a=>o.v>=2?a:[a[0],a[0],a[2]]);let D2=0,T2=0,N=0;
+ $(x=='h'?'secs':'ssecs').innerHTML=D.map((s,i)=>{const a=L[i]||[0,0,0],n=a[2],pd=n?a[0]/n*100:0,pt=n?a[1]/n*100:0;D2+=a[0];T2+=a[1];N+=n;const tag=click?'button':'div';
+  return `<${tag} class="secrow lv ${click?'':'ro'}" ${click?`onclick="cur=${i};eqf='';show('det')"`:''}><span class="n">${s.s}${pd==100&&pt==100?' 🏆':''}</span><span class="lrow"><span>ปฏิบัติ</span><span class="sb"><span class="g" style="width:${pd}%"></span></span><b>${Math.round(pd)}%</b></span><span class="lrow"><span>สอน</span><span class="sb"><span class="tg" style="width:${pt}%"></span></span><b class="tc">${Math.round(pt)}%</b></span><small>ปฏิบัติผ่าน ${a[0]}/${n} · สอนผ่าน ${a[1]}/${n}</small></${tag}>`}).join('');
+ const pD=N?D2/N*100:0,pT=N?T2/N*100:0;ring($(x+'dnD'),pD,'#16a34a');ring($(x+'dnT'),pT,'#d97706');$(x+'pcD').textContent=Math.round(pD)+'%';$(x+'pcT').textContent=Math.round(pT)+'%';
+ $(x+'ctD').innerHTML=`<b>${D2}</b>/${N} ท่า`;$(x+'ctT').innerHTML=`<b>${T2}</b>/${N} ท่า`;
+ $(x+'ms').innerHTML=`<span class="msd">ปฏิบัติ: ${nextMs(D2,N)}</span><span class="mst">สอน: ${nextMs(T2,N)}</span>`}
+function drawSummary(o){drawTracks(o,'s',false)}
 function shareProgress(){const p=prof();if(!p)return;const url=location.origin+location.pathname+'#share='+b64e(summaryData());
  sharebox.hidden=false;shareout.value=url;sharemsg.textContent='';
  const copy=()=>navigator.clipboard.writeText(url).then(()=>sharemsg.textContent='คัดลอกลิงก์แล้ว นำไปวางในแชตได้เลย',()=>{shareout.select();sharemsg.textContent='กดค้างที่ลิงก์แล้วเลือกคัดลอก'});
  if(navigator.share)navigator.share({title:'ความคืบหน้า Polestar ของ '+p.name,url}).catch(copy);else copy()}
 function openShare(){const m=location.hash.match(/^#share=([\w-]+)$/);if(!m)return false;let o;try{o=b64d(m[1])}catch(e){return false}if(!o||!Array.isArray(o.L))return false;
  shn.textContent=o.n?'ความคืบหน้าของ '+o.n:'ความคืบหน้า';shd.textContent=o.d?'อัปเดตเมื่อ '+fmtD(o.d):'';sav.innerHTML=CORGI_FACE;
- drawSummary(o,{secs:ssecs,pc:sdpc,dn:sdn,stats:sstats});show('share');return true}
+ drawSummary(o);show('share');return true}
 function leaveShare(){try{history.replaceState(null,'',location.pathname)}catch(e){location.hash=''}show('home')}
 window.addEventListener('hashchange',()=>{if(!openShare()&&!vshare.hidden)show('home')});
 
@@ -640,7 +649,9 @@ function tcSet(f,v){const t=tcGet();t[f]=v;save();const y=window.scrollY;tcRende
 function tcPick(){const t=tcGet();spkOpen('เลือกท่าที่จะสอน',t.items,tcRender)}
 function tcRm(k){const t=tcGet();t.items=t.items.filter(y=>y!=k);save();tcRender()}
 function tcDel(){confirm2($('tcdel'),'',()=>{st.__tch=arr('__tch').filter(x=>x.id!=curTc);save();show('teach')})}
-function tg(k,f){g(k)[f]=!g(k)[f];save();render()}
+function tg(k,f){const s=g(k);s[f]=!s[f];save();render();if((f=='d'||f=='t')&&s[f])cheer(k,f)}
+function cheer(k,f){const lab=f=='d'?'ปฏิบัติ':'สอน',K=allKeys(),n=K.filter(x=>passed(x,f)).length,sec=k.split('|')[0],S=D.find(x=>x.s==sec),ks=S.items.map((it,i)=>sec+'|'+(i+1)).filter(x=>!(st[x]&&st[x].sk)),all=ks.every(x=>passed(x,f));
+ const el=$('toast');el.innerHTML=all?`🏆 ครบทุกท่าของ ${sec} ใน${lab}แล้ว!`:`🎉 ผ่าน${lab}แล้ว · รวม ${n}/${K.length} ท่า`;el.className='toast show '+f;clearTimeout(cheer.t);cheer.t=setTimeout(()=>el.className='toast',2600)}
 function pr(k){g(k).pr.push(today());save();render()}
 function up(k){g(k).pr.pop();save();render()}
 
